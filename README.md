@@ -74,6 +74,46 @@ de sécurité prévues.
 
 ![Simulation en état critique](cas%20critique.PNG)
 
+## Nouvelles captures du projet
+
+Les captures ci-dessous illustrent l'évolution du montage : ajout de la liaison
+radio nRF24L01 entre les deux cartes, initialisation de la carte SD et
+supervision des mesures dans Proteus.
+
+### Montage avec transmission radio
+
+Cette vue d'ensemble montre les deux Arduino UNO équipés de modules nRF24L01.
+Arduino 1 réalise l'acquisition (température et vibrations), tandis qu'Arduino
+2 assure l'affichage LCD, les alarmes et la commande des sorties. La carte SD
+est reliée au montage pour l'enregistrement des mesures.
+
+![Montage Proteus avec les modules nRF24L01](Capture.PNG)
+
+### Liaison nRF24L01 établie
+
+Les deux fenêtres de diagnostic nRF24L01 confirment le paramétrage radio :
+canal 76 (2476 MHz), débit de 1 Mbps et distance simulée de 10 m. Le module de
+gauche est en réception et les paquets reçus valident la communication sans fil.
+
+![Diagnostic de la liaison radio nRF24L01](Capture1.PNG)
+
+### Acquisition et enregistrement normal
+
+La console virtuelle indique que le module radio et la carte SD sont prêts. Les
+mesures affichées (température de 39 °C, vibration nulle) correspondent à
+l'état **NORMAL** et sont enregistrées sur la carte SD.
+
+![État normal avec carte SD et liaison radio](Capture2.PNG)
+
+### Supervision complète dans Proteus
+
+Cette capture rassemble le montage, le capteur MPU6050, l'écran LCD, le
+terminal série et les deux modules radio. Elle met en évidence le cycle complet
+de surveillance : acquisition, transmission, affichage de l'état et archivage
+des données.
+
+![Vue complète de la simulation enrichie](Capture3.PNG)
+
 ## Fichiers du projet
 
 - `Montage du Projet.pdsprj` — schéma Proteus.
